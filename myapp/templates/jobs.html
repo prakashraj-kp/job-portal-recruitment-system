@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    :root {
+        --primary: #0ea5e9;
+        --dark: #0f172a;
+        --slate: #64748b;
+        --bg: #f8fafc;
+    }
+
+    body { background-color: var(--bg); font-family: 'Poppins', sans-serif; }
+
+    /* Main Layout Grid */
+    .jobs-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* Left Sidebar Styling */
+    .sidebar {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar h3 { font-size: 1.1rem; margin-bottom: 20px; color: var(--dark); }
+
+    .filter-group { display: flex; flex-direction: column; gap: 12px; }
+
+    .filter-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 8px;
+        transition: 0.2s;
+        color: var(--slate);
+        font-size: 0.95rem;
+    }
+
+    .filter-option:hover { background: #f1f5f9; color: var(--primary); }
+
+    .filter-option input { cursor: pointer; accent-color: var(--primary); }
+
+    /* Top Search Bar Styling */
+    .search-wrapper {
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .search-bar {
+        width: 100%;
+        padding: 15px 25px;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+        font-size: 1rem;
+        outline: none;
+        transition: 0.3s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .search-bar:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1); }
+
+    /* Job Card Styling */
+    .job-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+    }
+
+    .job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
+        border-color: var(--primary);
+    }
+
+    .job-info h2 { color: var(--dark); margin: 0 0 10px 0; font-size: 1.4rem; }
+    .badge-group { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .badge {
+        background: #f1f5f9;
+        color: var(--slate);
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .btn-apply { background: var(--primary); color: white; padding: 10px 25px; border-radius: 10px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+    .btn-apply:hover { background: #0284c7; }
+    .btn-applied { background: #f1f5f9; color: #94a3b8; padding: 10px 25px; border-radius: 10px; font-weight: 600; border: 1px solid #e2e8f0; cursor: not-allowed; }
+
+    @media (max-width: 900px) {
+        .jobs-layout { grid-template-columns: 1fr; }
+        .sidebar { position: static; }
+    }
+
+    .empty-state-container { padding: 80px 20px; text-align: center; }
+    
+    .illustration-stack { position: relative; width: 180px; height: 160px; margin: 0 auto; }
+    
+    .paper { position: absolute; width: 110px; height: 140px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    
+    /* The colored papers behind */
+    .blue-bg { background: #6366f1; transform: rotate(-15deg); left: 0; z-index: 1; }
+    .purple-bg { background: #818cf8; transform: rotate(15deg); right: 0; z-index: 1; }
+    
+    /* The main white card in front */
+    .main-card { background: white; z-index: 2; left: 35px; top: 10px; border: 1px solid #e2e8f0; overflow: hidden; }
+    
+    .gradient-top { height: 50%; background: linear-gradient(135deg, #4ade80, #a3e635); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; }
+    
+    .line { height: 6px; background: #f1f5f9; margin: 15px; border-radius: 5px; }
+    .line.long { width: 70%; }
+    .line.short { width: 40%; }
+
+    .empty-title { font-size: 1.4rem; color: #0f172a; margin-top: 25px; font-weight: 700; }
+    .empty-subtitle { color: #64748b; margin-bottom: 30px; }
+    
+    .btn-refresh { background: #f1f5f9; color: #1e293b; padding: 10px 25px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+</style>
+
+<div class="jobs-layout">
+    <aside class="sidebar">
+        <h3>Job Type</h3>
+        <div class="filter-group">
+            <label class="filter-option">
+                <input type="radio" name="job_type" value="all" checked onchange="filterJobs()"> All Types
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="job_type" value="Full-time" onchange="filterJobs()"> Full-time
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="job_type" value="Part-time" onchange="filterJobs()"> Part-time
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="job_type" value="Internship" onchange="filterJobs()"> Internship
+            </label>
+            <label class="filter-option">
+                <input type="radio" name="job_type" value="Remote" onchange="filterJobs()"> Remote
+            </label>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="search-wrapper">
+            <input type="text" id="jobSearch" class="search-bar" 
+                   placeholder="Search job titles, companies or locations..." onkeyup="filterJobs()">
+        </div>
+
+        <div id="jobList">
+    {% for job in jobs %}
+    <div class="job-card" 
+         data-type="{{ job.job_type }}" 
+         data-title="{{ job.title|lower }}" 
+         data-company="{{ job.company|lower }}" 
+         data-location="{{ job.location|lower }}">
+        
+        <div class="job-info">
+            <h2>{{ job.title }}</h2>
+            <div class="badge-group">
+                <span class="badge">🏢 {{ job.company }}</span>
+                <span class="badge">📍 {{ job.location }}</span>
+                <span class="badge">⏱️ {{ job.job_type }}</span>
+            </div>
+            <p class="description" style="color: #64748b; font-size: 0.9rem;">Join {{ job.company }} as a {{ job.title }}. Apply today!</p>
+        </div>
+
+        <div class="apply-section">
+            {% if user.is_staff %}
+                <div style="text-align: center; background: #f8fafc; padding: 8px 15px; border-radius: 10px; border: 1px solid #e2e8f0; min-width: 120px;">
+                    <span style="display: block; font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Applicants</span>
+                    <span style="display: block; font-size: 1.4rem; font-weight: 800; color: #0ea5e9;">
+                        {{ job.jobapplication_set.count }}
+                    </span>
+                </div>
+                <a href="{% url 'delete_job' job.id %}" 
+                   onclick="return confirm('Are you sure?')"
+                   style="color: #ef4444; font-size: 0.85rem; text-decoration: none; font-weight: 600; padding: 5px 10px; border: 1px solid #fee2e2; border-radius: 6px; background: #fef2f2;">
+                   Delete Job
+                </a>
+            {% else %}
+                {% if job.id in applied_job_ids %}
+                    <span class="btn-applied">Applied ✅</span>
+                {% else %}
+                    <a href="{% url 'apply_now' job.id %}" class="btn-apply">Apply</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div id="noResultsContainer" style="display: none;">
+        <div class="empty-state-container">
+            <div class="illustration-stack">
+                <div class="paper blue-bg"></div>
+                <div class="paper main-card">
+                    <div class="gradient-top">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <div class="line long"></div>
+                    <div class="line short"></div>
+                </div>
+                <div class="paper purple-bg"></div>
+            </div>
+            <h2 class="empty-title">No matching jobs found</h2>
+            <p class="empty-subtitle">We couldn't find anything for that search. Try another word.</p>
+            <button onclick="location.reload()" class="btn-refresh" style="border:none; cursor:pointer;">Clear Search</button>
+        </div>
+    </div>
+</div>
+    </main>
+</div>
+
+<script>
+function filterJobs() {
+    const searchQuery = document.getElementById('jobSearch').value.toLowerCase();
+    const selectedType = document.querySelector('input[name="job_type"]:checked').value;
+    const cards = document.querySelectorAll('.job-card');
+    const noResults = document.getElementById('noResultsContainer'); // 🟢 Get the new div
+    
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const title = card.getAttribute('data-title') || "";
+        const company = card.getAttribute('data-company') || "";
+        const location = card.getAttribute('data-location') || "";
+        const type = card.getAttribute('data-type');
+
+        const matchesSearch = title.includes(searchQuery) || 
+                              company.includes(searchQuery) || 
+                              location.includes(searchQuery);
+        
+        const matchesType = (selectedType === 'all') || (type === selectedType);
+
+        if (matchesSearch && matchesType) {
+            card.style.display = "flex";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    // 🟢 Show/Hide the "Not Found" message based on visibleCount
+    if (visibleCount === 0) {
+        noResults.style.display = "block";
+    } else {
+        noResults.style.display = "none";
+    }
+}
+
+// 🟢 Helper to clear search
+function clearFilters() {
+    document.getElementById('jobSearch').value = '';
+    document.querySelector('input[value="all"]').checked = true;
+    filterJobs();
+}
+</script>
+
+{% endblock %}

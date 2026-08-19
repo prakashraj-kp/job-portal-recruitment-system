@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}About | Smart HR{% endblock %}
+
+{% block content %}
+
+<style>
+    :root {
+        --primary-color: #0ea5e9;
+        --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    }
+
+    * {
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.4s ease;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg-gradient);
+        color: #1f2937;
+    }
+
+    /* --- Theme Switcher --- */
+    .theme-panel {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 50px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 1000;
+    }
+
+    .color-dot {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+    .color-dot:hover { transform: scale(1.2); }
+
+    /* --- Content Styles --- */
+    h1 {
+        text-align: center;
+        color: #ffffff;
+        padding: 40px 20px 10px;
+        font-size: 36px;
+        letter-spacing: 1px;
+        animation: fadeDown 0.8s ease;
+    }
+
+    .container {
+        padding: 30px 20px 60px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .box {
+        max-width: 1000px;
+        width: 100%;
+        padding: 45px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        animation: fadeUp 0.9s ease;
+    }
+
+    h2 {
+        color: var(--primary-color);
+        margin-top: 5px;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    p, li {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #4b5563;
+    }
+
+    .section {
+        padding: 25px;
+        border-radius: 16px;
+        margin-top: 25px;
+        background: #ffffff;
+        border-left: 6px solid var(--primary-color);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .section:hover {
+        transform: translateX(10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        background: #f0f9ff;
+    }
+
+    li::marker {
+        color: var(--primary-color);
+    }
+
+    @keyframes fadeUp {
+        from { transform: translateY(40px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeDown {
+        from { transform: translateY(-30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+</style>
+
+<!-- DYNAMIC COLOR PICKER -->
+<div class="theme-panel">
+    <div class="color-dot" style="background: #0ea5e9;" onclick="changeTheme('#0ea5e9', 'linear-gradient(135deg, #0f2027, #203a43, #2c5364)')"></div>
+    <div class="color-dot" style="background: #8b5cf6;" onclick="changeTheme('#8b5cf6', 'linear-gradient(135deg, #2d1b4e, #1a1a2e, #0f0f1a)')"></div>
+    <div class="color-dot" style="background: #10b981;" onclick="changeTheme('#10b981', 'linear-gradient(135deg, #064e3b, #065f46, #022c22)')"></div>
+    <div class="color-dot" style="background: #f59e0b;" onclick="changeTheme('#f59e0b', 'linear-gradient(135deg, #451a03, #78350f, #92400e)')"></div>
+</div>
+
+<h1>About Our HR & Recruitment System</h1>
+
+<div class="container">
+    <div class="box">
+        <div class="section">
+            <h2>📌 Project Overview</h2>
+            <p>The HR & Recruitment Management System is a modern, secure, web-based platform designed to streamline hiring and employee management.</p>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Objectives</h2>
+            <ul>
+                <li>Minimize manual recruitment processes</li>
+                <li>Provide a smooth job application experience</li>
+                <li>Track candidates through every hiring stage</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>👥 User Roles</h2>
+            <ul>
+                <li><b>Admin (HR):</b> Oversees recruitment and data</li>
+                <li><b>Candidate:</b> Applies for jobs and monitors status</li>
+                <li><b>Employee:</b> Views profile and records</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    function changeTheme(color, gradient) {
+        document.documentElement.style.setProperty('--primary-color', color);
+        document.documentElement.style.setProperty('--bg-gradient', gradient);
+        
+        // Save to local storage so it stays after refresh
+        localStorage.setItem('hr-theme-color', color);
+        localStorage.setItem('hr-theme-gradient', gradient);
+    }
+
+    // Load saved theme on page load
+    window.onload = () => {
+        const savedColor = localStorage.getItem('hr-theme-color');
+        const savedGradient = localStorage.getItem('hr-theme-gradient');
+        if (savedColor) {
+            document.documentElement.style.setProperty('--primary-color', savedColor);
+            document.documentElement.style.setProperty('--bg-gradient', savedGradient);
+        }
+    }
+</script>
+
+{% endblock %}

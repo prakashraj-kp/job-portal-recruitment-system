@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result | Smart HR</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family:'Franklin Gothic Medium','Arial Narrow', Arial, sans-serif;
+        }
+
+        body{
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff5ab5, #8f6bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-wrapper{
+            width: 100%;
+            max-width: 550px;
+            padding: 40px 35px;
+            background: rgba(255,255,255,0.35);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            text-align: center;
+            animation: zoomIn 0.7s ease;
+        }
+
+        h2{
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .job-title{
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-img{
+            width: 180px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .score{
+            font-size: 52px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .pass{ color: #2e7d32; }
+        .fail{ color: #c62828; }
+
+        .status{
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .meet-btn,
+        .home-btn{
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 8px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .meet-btn{
+            background: #2e7d32;
+            color: #fff;
+        }
+
+        .meet-btn:hover{
+            background: #fff;
+            color: #2e7d32;
+            border: 1px solid #2e7d32;
+        }
+
+        .home-btn{
+            background: #ff5ab5;
+            color: #fff;
+        }
+
+        .home-btn:hover{
+            background: #fff;
+            color: #ff5ab5;
+            border: 1px solid #ff5ab5;
+        }
+
+        @keyframes zoomIn{
+            from{ transform: scale(0.85); opacity: 0; }
+            to{ transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-wrapper">
+    <h2>Quiz Result</h2>
+    <div class="job-title">{{ result.job.title }}</div>
+
+    {% if result.passed %}
+        <img src="{% static 'assets/images/panda-waving.jpg' %}" class="result-img" alt="Passed">
+    {% else %}
+        <img src="{% static 'assets/images/panda-sad.jpg' %}" class="result-img" alt="Failed">
+    {% endif %}
+
+    <div class="score {% if result.passed %}pass{% else %}fail{% endif %}">
+        {{ result.score }}%
+    </div>
+
+    <div class="status">
+        Status:
+        <b class="{% if result.passed %}pass{% else %}fail{% endif %}">
+            {% if result.passed %} PASSED ✅ {% else %} FAILED ❌ {% endif %}
+        </b>
+    </div>
+
+    {% if result.passed %}
+        <p>🎯 Congratulations! You qualified for the next round.</p>
+        <a href="{{ result.gmeet_link }}" target="_blank" class="meet-btn">
+            Join Interview (Google Meet)
+        </a>
+    {% else %}
+        <p>😔 Better luck next time. Keep practicing!</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'index' %}" class="home-btn">Home</a>
+</div>
+
+</body>
+</html>

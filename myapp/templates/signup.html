@@ -1,0 +1,305 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup | Smart HR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:#f1f5f9;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:#0f172a;
+    padding:14px 30px;
+    box-shadow:0 4px 18px rgba(0,0,0,.25);
+    animation:fadeDown .6s ease;
+}
+
+.header-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo-box img{
+    width:60px;
+}
+
+.nav-links a{
+    color:#ffffff;
+    text-decoration:none;
+    margin-left:22px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* ================= FORM CONTAINER ================= */
+.form-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:calc(100vh - 90px);
+    padding:30px 15px;
+}
+
+/* ================= FORM CARD ================= */
+.form-box{
+    width:420px;
+    background:#ffffff;
+    padding:34px;
+    border-radius:18px;
+    box-shadow:0 16px 40px rgba(0,0,0,.18);
+    animation:fadeUp .7s ease;
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0f172a;
+    font-weight:600;
+}
+
+/* ================= INPUTS ================= */
+.form-box input,
+.form-box select{
+    width:100%;
+    padding:12px 14px;
+    margin-bottom:14px;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+    outline:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.form-box input:focus,
+.form-box select:focus{
+    border-color:#0ea5e9;
+    box-shadow:0 0 0 2px #0ea5e933;
+}
+
+/* ================= BUTTON ================= */
+.form-box button{
+    width:100%;
+    padding:12px;
+    background:#0ea5e9;
+    color:#ffffff;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.form-box button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+
+/* ================= TEXT ================= */
+.form-box p{
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+    color:#475569;
+}
+
+.form-box a{
+    color:#0ea5e9;
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* ================= ERROR ================= */
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:10px;
+    border-radius:10px;
+    font-size:14px;
+    margin-bottom:14px;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp{
+    from{transform:translateY(30px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+
+@keyframes fadeDown{
+    from{transform:translateY(-30px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:500px){
+    .form-box{
+        width:100%;
+        padding:28px;
+    }
+}
+
+/* Divider Line */
+.social-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    color: #94a3b8;
+}
+.social-divider::before, .social-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e2e8f0;
+}
+.social-divider span { padding: 0 10px; font-size: 12px; font-weight: 600; }
+
+/* Social Buttons Base */
+.social-group { display: flex; flex-direction: column; gap: 12px; }
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+.social-btn img { width: 20px; }
+
+/* Google Dynamic Style */
+.google-btn { background: #ffffff; color: #334155; }
+.google-btn:hover { background: #f8fafc; border-color: #cbd5e1; transform: translateY(-1px); }
+
+/* GitHub Dynamic Style */
+.github-btn { background: #0f172a; color: #ffffff; border: none; }
+.github-btn:hover { background: #000000; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo-box">
+            <img src="{% static 'assets/images/hrlogobg.png' %}" alt="Logo">
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'jobs' %}">Jobs</a>
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+    </div>
+</header>
+
+<div class="form-wrapper">
+    <div class="form-box">
+        <form method="POST" onsubmit="return validatePassword()">
+            {% csrf_token %}
+
+            <h2>Create Account</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="error">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div id="clientError" class="error" style="display:none;"></div>
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email address" required>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm password" required>
+
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="Recruiter">Recruiter</option>
+                <option value="Candidate">Candidate</option>
+                <!--<option value="Employee">Employee</option>
+                <option value="Manager">Manager</option>-->
+            </select>
+
+            <button type="submit" id="signupBtn">Create Account</button>
+
+            <p>
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+            <div class="social-divider">
+                <span>OR</span>
+            </div>
+
+            {% load socialaccount %}
+            <div style="text-align: center;">
+                <a href="{% provider_login_url 'google' %}" class="social-btn google-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                    Continue with Google
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<style>
+    .google-btn {
+        display: inline-flex;
+        align-items: center;
+        background-color: #ffffff;
+        color: #757575;
+        border: 1px solid #ddd;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+    }
+    .google-btn img { margin-right: 10px; }
+    .google-btn:hover { background-color: #f1f1f1; }
+</style>
+
+<script>
+function validatePassword(){
+    const pwd=document.getElementById("password").value;
+    const cpwd=document.getElementById("confirm_password").value;
+    const err=document.getElementById("clientError");
+    const btn=document.getElementById("signupBtn");
+
+    if(pwd!==cpwd){
+        err.style.display="block";
+        err.innerText="Passwords do not match!";
+        return false;
+    }
+
+    btn.innerText="Creating Account...";
+    btn.disabled=true;
+    return true;
+}
+</script>
+
+</body>
+</html>

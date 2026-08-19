@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="error-wrapper">
+    <div class="illustration">
+        <span class="num">4</span>
+        <div class="ghost">
+            <div class="eyes"></div>
+            <div class="mouth"></div>
+        </div>
+        <span class="num">4</span>
+    </div>
+
+    <h1 class="main-msg">Whoops, that page is gone.</h1>
+    <p class="sub-msg">The link you followed might be broken or the page has been moved.</p>
+
+    <a href="{% url 'index' %}" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left"></i> Go Back Home
+    </a>
+</div>
+
+<style>
+    .error-wrapper {
+        height: 85vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background-color: #ffffff;
+    }
+
+    .illustration {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .num {
+        font-size: 120px;
+        font-weight: 800;
+        color: #facc15; /* Yellow matching your screenshot */
+    }
+
+    .ghost {
+        width: 100px;
+        height: 120px;
+        background: #166534; /* Green matching your screenshot */
+        border-radius: 50px 50px 0 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 30px;
+    }
+
+    .eyes {
+        width: 40px;
+        height: 15px;
+        border-left: 6px solid white;
+        border-right: 6px solid white;
+    }
+
+    .mouth {
+        width: 30px;
+        height: 3px;
+        background: white;
+        margin-top: 20px;
+    }
+
+    .main-msg {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 15px;
+    }
+
+    .sub-msg {
+        color: #64748b;
+        max-width: 450px;
+        margin-bottom: 40px;
+        font-size: 18px;
+    }
+
+    .back-home-btn {
+        background: #0ea5e9;
+        color: white;
+        padding: 14px 35px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+    }
+
+    .back-home-btn:hover {
+        background: #0284c7;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: transparent;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ffffff;
+        padding: 30px 20px 10px;
+        font-size: 34px;
+        animation: fadeDown 0.7s ease;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 20px auto 70px;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 30px;
+    }
+
+    /* ================= LEFT QUICK LINKS ================= */
+
+    .contact-links {
+        background: #0f172a;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+        animation: slideLeft 0.8s ease;
+    }
+
+    .contact-links h3 {
+        color: #ffffff;
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 20px;
+    }
+
+    .contact-links a {
+        display: block;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        color: #e5e7eb;
+        background: rgba(255,255,255,0.08);
+        transition: all 0.3s ease;
+    }
+
+    .contact-links a:hover {
+        background: #0ea5e9;
+        color: #ffffff;
+        transform: translateX(6px);
+    }
+
+    /* ================= RIGHT CONTENT ================= */
+
+    .contact-details {
+        animation: slideRight 0.8s ease;
+    }
+
+    .info-box {
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        margin-bottom: 24px;
+    }
+
+    .info-box h2 {
+        margin-top: 0;
+        color: #0ea5e9;
+        font-size: 20px;
+    }
+
+    .info-box p {
+        color: #374151;
+        line-height: 1.7;
+        font-size: 15px;
+    }
+
+    /* ================= FORM ================= */
+
+    .form-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+        animation: fadeUp 0.9s ease;
+    }
+
+    .form-box h2 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #0ea5e9;
+        font-size: 22px;
+    }
+
+    .form-box input,
+    .form-box textarea {
+        width: 100%;
+        padding: 13px 14px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        outline: none;
+        font-size: 14px;
+        transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-box input:focus,
+    .form-box textarea:focus {
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 3px rgba(14,165,233,0.2);
+    }
+
+    .form-box button {
+        width: 180px;
+        padding: 12px;
+        background: #0ea5e9;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .form-box button:hover {
+        background: #0284c7;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    #status {
+        margin-top: 12px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    /* ================= ANIMATIONS ================= */
+
+    @keyframes fadeUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeDown {
+        from { transform: translateY(-25px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideLeft {
+        from { transform: translateX(-40px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideRight {
+        from { transform: translateX(40px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 900px) {
+        .container {
+            grid-template-columns: 1fr;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<h1>Contact Us</h1>
+
+<div class="container">
+
+    <!-- QUICK LINKS -->
+    <div class="contact-links">
+        <h3>Quick Contact</h3>
+        <a href="#office">🏢 Office Address</a>
+        <a href="#email">📧 Email</a>
+        <a href="#phone">📞 Phone</a>
+        <a href="#support">⏰ Support Hours</a>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="contact-details">
+
+        <div id="office" class="info-box">
+            <h2>Office Address</h2>
+            <p>
+                Smart HR Solutions Pvt Ltd<br>
+                123 City, 123<br>
+                Bangalore, Karnataka
+            </p>
+        </div>
+
+        <div id="email" class="info-box">
+            <h2>Email</h2>
+            <p>hr@smarthr.com<br>support@smarthr.com</p>
+        </div>
+
+        <div id="phone" class="info-box">
+            <h2>Phone</h2>
+            <p>+91 1213456789</p>
+        </div>
+
+        <div id="support" class="info-box">
+            <h2>Support Hours</h2>
+            <p>
+                Monday – Friday<br>
+                9:00 AM – 6:00 PM
+            </p>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="form-box">
+            <h2>Send Us a Message</h2>
+
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="emailForm" placeholder="Your Email" required>
+                <input type="text" id="subject" placeholder="Subject" required>
+                <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+            <p id="status"></p>
+        </div>
+
+    </div>
+</div>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+    emailjs.init("f1IWGgBRY7Begv7LQ");
+})();
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let status = document.getElementById("status");  // ✅ added
+
+    let params = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("emailForm").value,
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value
+    };
+
+
+    /*let params = {
+        name: name.value,
+        email: emailForm.value,
+        subject: subject.value,
+        message: message.value
+    }; */
+
+   /* emailjs.send("service_a9zj8rk", "template_xobeqkj", params)
+    .then(() => {
+       // status.innerHTML = "<span style='color:green;'>Message sent successfully!</span>";
+        alert("Message sent successfully!"); 
+       this.reset();
+    }, () => {
+        //status.innerHTML = "<span style='color:red;'>Failed to send message</span>";
+       alert("Failed to send message"); 
+    });*/
+    emailjs.send("service_a9zj8rk", "template_xobeqkj", params)
+.then(() => {
+    Swal.fire({
+        title: "Success!",
+        text: "Message sent successfully!",
+        icon: "success",
+        confirmButtonColor: "#0ea5e9"
+    });
+    this.reset();
+})
+.catch(() => {
+    Swal.fire({
+        title: "Error!",
+        text: "Failed to send message",
+        icon: "error",
+        confirmButtonColor: "#ef4444"
+    });
+});
+});
+</script>
+
+{% endblock %}

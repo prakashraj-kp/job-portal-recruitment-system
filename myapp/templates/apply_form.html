@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="apply-container">
+    <h2 class="form-title">Apply for <span class="job-highlight">{{ job.title }}</span></h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="input-group">
+            <label>Full Name *</label>
+            <input type="text" name="full_name" required class="form-input" placeholder="Enter your full name">
+        </div>
+
+        <div class="input-group">
+            <label>Email *</label>
+            <input type="email" name="email" required class="form-input" placeholder="Enter your email address">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number *</label>
+            <input type="text" name="phone" required class="form-input" placeholder="Enter your phone number">
+        </div>
+
+        <div class="input-group">
+            <label>Upload your Resume (PDF only) *</label>
+            <div class="file-upload-wrapper">
+                <input type="file" name="resume" accept=".pdf" required class="file-input">
+            </div>
+        </div>
+
+        <button type="submit" class="apply-btn">
+            Submit Application
+        </button>
+    </form>
+</div>
+
+<style>
+    /* Main Container */
+    .apply-container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border: 1px solid #f0f0f0;
+    }
+
+    /* Dynamic Title Color */
+    .form-title {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #1e293b;
+        font-weight: 700;
+    }
+
+    .job-highlight {
+        color: #2563eb; /* Matches your brand blue */
+        background: linear-gradient(to right, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Form Groups */
+    .input-group {
+        margin-bottom: 20px;
+    }
+
+    .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    /* Dynamic Inputs */
+    .form-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    .form-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Custom File Input */
+    .file-input {
+        width: 100%;
+        padding: 10px;
+        background: #f8fafc;
+        border-radius: 8px;
+        border: 1px dashed #cbd5e1;
+    }
+
+    /* Dynamic Action Button */
+    .apply-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-top: 10px;
+    }
+
+    .apply-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .apply-btn:active {
+        transform: translateY(0);
+    }
+</style>
+{% endblock %}

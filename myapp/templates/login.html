@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Smart HR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:#f1f5f9;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:#0f172a;
+    padding:14px 30px;
+    box-shadow:0 4px 18px rgba(0,0,0,.25);
+}
+
+.header-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo-box img{
+    width:60px;
+}
+
+.nav-links a{
+    color:#ffffff;
+    text-decoration:none;
+    margin-left:22px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* ================= FORM WRAPPER ================= */
+.form-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:calc(100vh - 90px);
+    padding:30px 15px;
+}
+
+/* ================= FORM CARD ================= */
+.form-box{
+    width:380px;
+    background:#ffffff;
+    padding:34px;
+    border-radius:18px;
+    box-shadow:0 16px 40px rgba(0,0,0,.18);
+    text-align:center;
+    animation:fadeUp .7s ease;
+}
+
+.form-box h2{
+    margin-bottom:22px;
+    color:#0f172a;
+    font-weight:600;
+}
+
+/* ================= INPUTS ================= */
+.form-box input{
+    width:100%;
+    padding:12px 14px;
+    margin-bottom:14px;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+    outline:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.form-box input:focus{
+    border-color:#0ea5e9;
+    box-shadow:0 0 0 2px #0ea5e933;
+}
+
+/* ================= PASSWORD TOGGLE ================= */
+.input-group{
+    position:relative;
+}
+
+.toggle-password{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:14px;
+    color:#475569;
+}
+
+/* ================= BUTTON ================= */
+.form-box button{
+    width:100%;
+    padding:12px;
+    background:#0ea5e9;
+    color:#ffffff;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.form-box button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+
+.form-box button:disabled{
+    opacity:.7;
+    cursor:not-allowed;
+}
+
+/* ================= TEXT ================= */
+.form-box p{
+    margin-top:18px;
+    font-size:14px;
+    color:#475569;
+}
+
+.form-box a{
+    color:#0ea5e9;
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* ================= ERROR ================= */
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:10px;
+    border-radius:10px;
+    font-size:14px;
+    margin-bottom:14px;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp{
+    from{transform:translateY(30px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:480px){
+    .form-box{
+        width:100%;
+        padding:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo-box">
+            <img src="{% static 'assets/images/hrlogobg.png' %}" alt="Logo">
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'jobs' %}">Jobs</a>
+            <a href="{% url 'signup' %}">Signup</a>
+        </div>
+    </div>
+</header>
+
+<div class="form-wrapper">
+    <div class="form-box">
+        <form method="POST" id="loginForm">
+            {% csrf_token %}
+
+            <h2>Login to Smart HR</h2>
+
+            
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <div class="input-group">
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <span class="toggle-password" onclick="togglePassword()">👁️</span>
+            </div>
+
+            <button type="submit" id="loginBtn">Login</button>
+
+            <p>
+                Don’t have an account?
+                <a href="{% url 'signup' %}">Create one</a>
+            </p>
+
+            <div class="social-divider">
+                <span>OR</span>
+            </div>
+
+            {% load socialaccount %}
+            <div style="text-align: center;">
+                <a href="{% provider_login_url 'google' %}" class="social-btn google-btn">
+                    <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" alt="Google" style="width:20px; margin-right:10px;">
+                    
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function togglePassword(){
+    const pwd=document.getElementById("password");
+    pwd.type=pwd.type==="password"?"text":"password";
+}
+
+document.getElementById("loginForm").addEventListener("submit",()=>{
+    const btn=document.getElementById("loginBtn");
+    btn.innerText="Logging in...";
+    btn.disabled=true;
+});
+</script>
+
+</body>
+</html>

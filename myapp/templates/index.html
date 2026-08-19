@@ -1,0 +1,364 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Smart HR{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: transparent;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 80px 20px 60px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+        align-items: center;
+    }
+
+    /**.hero-content {
+        color: #ffffff;
+        animation: slideLeft 0.9s ease;
+    }**/
+    .hero-content {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    color: #ffffff;
+}
+
+   .hero-content h2 {
+        font-size: 44px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        line-height: 1.2;
+         text-shadow: 0 0 10px rgba(14,165,233,0.6);
+    }
+
+    .hero-content p {
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 560px;
+        opacity: 0.95;
+    }
+
+    .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary {
+        padding: 14px 28px;
+        background: #0ea5e9;
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background: #0284c7;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+
+    .btn-outline {
+        padding: 14px 28px;
+        background: transparent;
+        color: #ffffff;
+        border: 2px solid rgba(255,255,255,0.6);
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+        background: #ffffff;
+        color: #0f172a;
+    }
+
+    /* ================= HIGHLIGHT CARD ================= */
+
+    .highlight-card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        animation: slideRight 0.9s ease;
+    }
+
+@keyframes floatCard {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+    .highlight-card h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #0ea5e9;
+        font-size: 22px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .highlight-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .highlight-card li {
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        background: #f8fafc;
+        border-radius: 12px;
+        font-size: 14px;
+        color: #374151;
+        border-left: 4px solid #0ea5e9;
+    }
+
+    /* ================= FEATURES ================= */
+
+    .features-section {
+        max-width: 1200px;
+        margin: 40px auto 80px;
+        padding: 0 20px;
+        animation: fadeUp 1s ease;
+    }
+
+    .features-title {
+        text-align: center;
+        color: #ffffff;
+        font-size: 32px;
+        margin-bottom: 40px;
+        font-weight: 600;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+   /** .feature-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+**/
+    .feature-box {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #ffffff;
+}
+.feature-box:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 20px 60px rgba(14,165,233,0.4);
+}
+    .feature-box h4 {
+        margin-top: 0;
+        color: #0ea5e9;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .feature-box p {
+        color: #374151;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .feature-box:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+    /* ================= ANIMATIONS ================= */
+
+    @keyframes slideLeft {
+        from { transform: translateX(-40px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideRight {
+        from { transform: translateX(40px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+        from { transform: translateY(40px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 900px) {
+        .hero {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero-content p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            justify-content: center;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+    }
+    .typing-text {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #0ea5e9;
+    border-right: 2px solid #0ea5e9;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 3s steps(30, end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 280px }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1; /* behind content */
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+particlesJS("particles-js", {
+  "particles": {
+    "number": { "value": 60 },
+    "size": { "value": 3 },
+    "color": { "value": "#0ea5e9" },
+    "line_linked": {
+      "enable": true,
+      "distance": 150,
+      "color": "#0ea5e9",
+      "opacity": 0.4
+    },
+    "move": {
+      "enable": true,
+      "speed": 2
+    }
+  }
+});
+</script>
+{% endblock %}
+
+{% block content %}
+   <div id="particles-js"></div>
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h2>Hire Smarter.<br>Manage Better.</h2>
+        <p class="typing-text">Connecting Talent with Opportunity...</p>
+        <p>
+            Smart HR is a modern recruitment and human resource management platform
+            that helps organizations streamline hiring, automate HR processes,
+            and manage employees efficiently.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn-primary" onclick="location.href='{% url 'jobs' %}'">
+                Explore Jobs
+            </button>
+            <button class="btn-outline" onclick="location.href='{% url 'about' %}'">
+                Learn More
+            </button>
+        </div>
+    </div>
+
+    <div class="highlight-card">
+        <h3>Why Choose Smart HR?</h3>
+        <ul>
+            <li>✔ Smart job posting & easy applications</li>
+            <li>✔ Role-based dashboards for HR & candidates</li>
+            <li>✔ Real-time candidate tracking</li>
+            <li>✔ Secure and scalable HR management</li>
+        </ul>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+    <h3 class="features-title">Our Core Capabilities</h3>
+
+    <div class="features">
+        <div class="feature-box">
+            <h4>Recruitment</h4>
+            <p>
+                Publish jobs, manage applicants, schedule interviews,
+                and streamline the entire hiring lifecycle.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Employee Management</h4>
+            <p>
+                Maintain employee profiles, roles, attendance,
+                and performance records in one place.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Analytics & Insights</h4>
+            <p>
+                Gain valuable insights into recruitment trends
+                and workforce performance using smart analytics.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

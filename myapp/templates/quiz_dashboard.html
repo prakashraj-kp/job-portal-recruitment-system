@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    *{
+        box-sizing: border-box;
+        font-family:'Franklin Gothic Medium','Arial Narrow', Arial, sans-serif;
+    }
+
+    body{
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ff5ab5, #8f6bff);
+        padding: 30px;
+    }
+
+    h2{
+        text-align: center;
+        color: #fff;
+        margin-bottom: 25px;
+        animation: slideDown 0.8s ease;
+    }
+
+    .table-box{
+        max-width: 1100px;
+        margin: auto;
+        background: rgba(255,255,255,0.35);
+        backdrop-filter: blur(12px);
+        padding: 25px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: slideUp 0.9s ease;
+        overflow-x: auto;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th{
+        background: #ff5ab5;
+        color: #fff;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    td{
+        padding: 12px;
+        text-align: center;
+        background: #ffffff70;
+        border-radius: 8px;
+    }
+
+    tr:not(:last-child) td{
+        border-bottom: 8px solid transparent;
+    }
+
+    .status-pass{
+        color: green;
+        font-weight: bold;
+    }
+
+    .status-fail{
+        color: red;
+        font-weight: bold;
+    }
+
+    .interview-btn{
+        padding: 6px 14px;
+        background: #ff5ab5;
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .interview-btn:hover{
+        background: #fff;
+        color: #ff5ab5;
+    }
+
+    .no-data{
+        text-align: center;
+        font-weight: bold;
+        padding: 20px;
+        background: #ffffff70;
+        border-radius: 12px;
+    }
+
+    @keyframes slideUp{
+        from{ transform: translateY(40px); opacity: 0; }
+        to{ transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideDown{
+        from{ transform: translateY(-40px); opacity: 0; }
+        to{ transform: translateY(0); opacity: 1; }
+    }
+
+    @media(max-width: 768px){
+        th, td{
+            font-size: 14px;
+        }
+    }
+</style>
+
+<h2>Quiz Dashboard</h2>
+
+<div class="table-box">
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Job</th>
+            <th>Score</th>
+            <th>Status</th>
+            <th>Next Round</th>
+        </tr>
+
+        {% for r in results %}
+        <tr>
+            <td>{{ r.user.username }}</td>
+            <td>{{ r.job.title }}</td>
+            <td>{{ r.score }}%</td>
+            <td>
+                {% if r.passed %}
+                    <span class="status-pass">Passed</span>
+                {% else %}
+                    <span class="status-fail">Failed</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if r.passed %}
+                    <a href="{{ r.job.gmeet_link }}" target="_blank" class="interview-btn">
+                        Join Interview
+                    </a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="no-data">No quiz attempts yet</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

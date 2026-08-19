@@ -1,0 +1,457 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* 1. Global & Layout Styles */
+    .dashboard-wrapper { 
+        max-width: 1200px; 
+        margin: 40px auto; 
+        font-family: 'Poppins', sans-serif; 
+        padding: 0 20px; 
+    }
+    
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.8rem;
+        color: #0f172a;
+        font-weight: 700;
+    }
+
+    /* 2. Professional Tab System */
+    .tab-nav { 
+        display: flex; 
+        gap: 5px; 
+        background: #f1f5f9;
+        padding: 5px;
+        border-radius: 12px;
+        margin-bottom: 25px; 
+    }
+    
+    .tab-btn { 
+        padding: 10px 20px; 
+        cursor: pointer; 
+        border: none; 
+        background: none; 
+        font-weight: 600; 
+        color: #64748b; 
+        border-radius: 8px;
+        transition: all 0.2s;
+        flex: 1;
+        font-size: 0.9rem;
+    }
+
+    .tab-btn:hover { color: #0ea5e9; background: #e0f2fe; }
+
+    .tab-btn.active { 
+        color: #0ea5e9; 
+        background: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .tab-content { 
+        display: none; 
+        background: white; 
+        padding: 30px; 
+        border-radius: 12px; 
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+        border: 1px solid #e2e8f0;
+    }
+
+    .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+    /* 3. Table UI */
+    .custom-table { width: 100%; border-collapse: collapse; }
+    .custom-table th { 
+        text-align: left; 
+        padding: 15px; 
+        background: #f8fafc; 
+        border-bottom: 2px solid #e2e8f0;
+        color: #475569;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .custom-table td { 
+        padding: 15px; 
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+        color: #1e293b;
+    }
+    
+    .score-pass { background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; } 
+    .score-fail { background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; } 
+
+    /* 4. Messages */
+    .msg { padding: 14px 18px; border-radius: 10px; margin-bottom: 15px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+    .msg.success { background: #ecfdf5; color: #065f46; border-left: 5px solid #10b981; }
+    .msg.error { background: #fef2f2; color: #991b1b; border-left: 5px solid #ef4444; }
+
+    /* 5. Form Components */
+    .form-card { max-width: 100%; }
+    .input-field { 
+        width: 100%; 
+        padding: 12px; 
+        margin: 8px 0 20px 0; 
+        border: 1.5px solid #e2e8f0; 
+        border-radius: 8px; 
+        background: #f8fafc;
+        transition: border-color 0.2s;
+    }
+    .input-field:focus { outline: none; border-color: #0ea5e9; background: white; }
+    
+    .btn-submit { 
+        background: #0ea5e9; 
+        color: white; 
+        border: none; 
+        padding: 12px 25px; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+    .btn-submit:hover { background: #0284c7; }
+
+    /* Empty States Styling */
+    .empty-state-container { padding: 60px 0; text-align: center; }
+    .empty-state-container i { font-size: 3rem; color: #cbd5e1; margin-bottom: 15px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<div class="dashboard-wrapper">
+    
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <div class="msg {{ message.tags }}">
+                {% if message.tags == 'success' %} <i class="fa-solid fa-circle-check"></i> 
+                {% else %} <i class="fa-solid fa-circle-exclamation"></i> {% endif %}
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="dashboard-header">
+        <h1>HR Management Dashboard</h1>
+        <div style="color: #64748b; font-size: 0.9rem;">
+            <i class="fa-solid fa-calendar-day"></i> <span id="current-date"></span>
+        </div>
+    </div>
+
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'apps')">
+            <i class="fa-solid fa-users"></i> Applications
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'post-job')">
+            <i class="fa-solid fa-plus"></i> Post Job
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'quiz-setup')">
+            <i class="fa-solid fa-file-circle-plus"></i> New Quiz
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'results-tab')">
+            <i class="fa-solid fa-square-poll-vertical"></i> Exam Results
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'manage-quizzes')">
+            <i class="fa-solid fa-list-check"></i> Manage Quizzes
+        </button>
+    </div>
+
+    <div id="apps" class="tab-content active">
+        <table class="custom-table">
+    <thead>
+        <tr>
+            <th>Candidate Detail</th>
+            <th>Job Role</th>
+            <th>Profile</th>
+            <th>Exam Result</th>
+             <th>Process Status</th>
+             
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 35px; height: 35px; background: #e0f2fe; color: #0ea5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                        {{ app.user.username|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <strong>{{ app.user.username }}</strong><br>
+                        <small style="color: #64748b;">{{ app.user.email }}</small>
+                    </div>
+                </div>
+            </td>
+            <td><span style="font-weight: 500;">{{ app.job.title }}</span></td>
+            
+            <td>
+                <a href="{% url 'candidate_profile' app.user.username %}" 
+                   style="text-decoration: none; background: #f1f5f9; color: #0ea5e9; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #e2e8f0;">
+                    <i class="fa-solid fa-user-tie"></i> View Profile
+                </a>
+            </td>
+                  <td>
+    {% if app.exam_score is not None %}
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+            <span style="font-weight: 700; font-size: 1.1rem; color: {% if app.exam_passed %}#16a34a{% else %}#dc2626{% endif %};">
+                {{ app.exam_score|floatformat:0 }}%
+            </span>
+            
+            <span style="
+                font-size: 10px; 
+                font-weight: bold; 
+                padding: 2px 8px; 
+                border-radius: 12px; 
+                text-transform: uppercase;
+                background: {% if app.exam_passed %}#dcfce7{% else %}#fee2e2{% endif %}; 
+                color: {% if app.exam_passed %}#16a34a{% else %}#dc2626{% endif %};">
+                {% if app.exam_passed %}
+                    <i class="fa-solid fa-circle-check"></i> PASS
+                {% else %}
+                    <i class="fa-solid fa-circle-xmark"></i> FAIL
+                {% endif %}
+            </span>
+        </div>
+    {% else %}
+        <div style="text-align: center; color: #94a3b8; font-size: 0.85rem;">
+            <i class="fa-solid fa-hourglass-half"></i><br>
+            Pending
+        </div>
+    {% endif %}
+</td>
+            <td>
+    <div style="display: flex; gap: 10px; align-items: flex-start;">
+        <form action="{% url 'update_status' app.id %}" method="POST" style="display:flex; flex-direction: column; gap:5px; flex-grow: 1;">
+            {% csrf_token %}
+            
+            <div style="display: flex; gap: 5px; align-items: center;">
+                <select name="status" class="input-field" 
+                        style="margin:0; padding: 5px; font-size: 12px; width: 130px;"
+                        onchange="toggleMeetLink(this, 'meet-area-{{ app.id }}')">
+                    <option value="Applied" {% if app.status == "Applied" %}selected{% endif %}>Applied</option>
+                    <option value="Exam Scheduled" {% if app.status == "Exam Scheduled" %}selected{% endif %}>Exam Scheduled</option>
+                    <option value="Interview" {% if app.status == "Interview" %}selected{% endif %}>Interview</option>
+                    <option value="Selected" {% if app.status == "Selected" %}selected{% endif %}>Selected</option>
+                    <option value="Rejected" {% if app.status == "Rejected" %}selected{% endif %}>Rejected</option>
+                </select>
+
+                {% if app.gmeet_link %}
+                    <i class="fa-solid fa-link" style="color: #10b981; font-size: 12px;" title="Link attached"></i>
+                {% endif %}
+            </div>
+
+            <div id="meet-area-{{ app.id }}" 
+                 style="display: {% if app.status == 'Interview' %}block{% else %}none{% endif %}; margin-top: 2px;">
+                <div style="position: relative; display: flex; align-items: center;">
+                    <input type="url" 
+                           name="meeting_link" 
+                           value="{{ app.gmeet_link|default:'' }}" 
+                          placeholder="Paste Google Meet link" 
+                           class="input-field" 
+                           style="margin:0; padding: 5px 25px 5px 5px; font-size: 11px; border-color: #10b981; width: 100%;">
+                    <i class="fa-solid fa-pen" style="position: absolute; right: 8px; font-size: 10px; color: #94a3b8;"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" style="padding: 5px 10px; font-size: 11px; width: fit-content; background: #0ea5e9;">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+            </button>
+        </form>
+        
+        <a href="{% url 'delete_application' app.id %}" onclick="return confirm('Delete this application?')" style="color: #ef4444; margin-top: 8px;">
+            <i class="fa-solid fa-trash-can"></i>
+        </a>
+    </div>
+</td>
+             
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="empty-state-container"><i class="fa-solid fa-folder-open"></i><p>No applications received yet.</p></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+    </div>
+    
+    <div id="results-tab" class="tab-content">
+        <h3>Exam Performance Report</h3>
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Job Role</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in results %}
+                <tr>
+                    <td><strong>{{ res.candidate.username }}</strong></td>
+                    <td>{{ res.job.title }}</td>
+                    <td><span class="{% if res.passed %}score-pass{% else %}score-fail{% endif %}">{{ res.score }}%</span></td>
+                    <td>
+                        {% if res.passed %} <span style="color: #10b981;">✅ Qualified</span>
+                        {% else %} <span style="color: #ef4444;">❌ Disqualified</span> {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'delete_result' res.id %}" onclick="return confirm('Delete result?')" style="color: #94a3b8;">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="empty-state-container"><i class="fa-solid fa-chart-line"></i><p>No exam results available.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div id="post-job" class="tab-content">
+        <div class="form-card">
+            <h3 style="margin-bottom: 20px;">Post New Opportunity</h3>
+            <form action="{% url 'post_job' %}" method="POST">
+                {% csrf_token %}
+                <label>Job Title</label>
+                <input type="text" name="title" placeholder="e.g. Python Developer" class="input-field" required>
+                <label>Company</label>
+                <input type="text" name="company" placeholder="e.g. Tech Solutions" class="input-field" required>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label>Location</label>
+                        <input type="text" name="location" class="input-field" required>
+                    </div>
+                    <div>
+                        <label>Type</label>
+                        <select name="job_type" class="input-field">
+                            <option value="Full Time">Full Time</option>
+                            <option value="Part Time">Part Time</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Publish Vacancy</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="quiz-setup" class="tab-content">
+        <div class="form-card">
+            <h3>Configure New Assessment</h3>
+            <form action="{% url 'add_quiz' %}" method="POST">
+                {% csrf_token %}
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label>Select Targeted Job Role:</label>
+                        <select name="job_id" class="input-field" required>
+                            {% for job in jobs %}
+                                <option value="{{ job.id }}">{{ job.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label>Quiz Name:</label>
+                        <input type="text" name="quiz_title" class="input-field" required>
+                    </div>
+                </div>
+                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px dashed #cbd5e1;">
+                    <h4 style="margin-top: 0;">Initial Question Details</h4>
+                    <input type="text" name="question_text" placeholder="Type your question here..." class="input-field" required>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="text" name="option_a" placeholder="Option A" class="input-field" required>
+                        <input type="text" name="option_b" placeholder="Option B" class="input-field" required>
+                        <input type="text" name="option_c" placeholder="Option C" class="input-field" required>
+                        <input type="text" name="option_d" placeholder="Option D" class="input-field" required>    
+                    </div>
+                    <label>Correct Choice (A, B, C, or D):</label>
+                    <input type="text" name="correct_ans" maxlength="1" class="input-field" style="width: 80px;" required>
+                </div>
+                <button type="submit" class="btn-submit" style="width: 100%; margin-top: 20px;">Initialize Quiz</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="manage-quizzes" class="tab-content">
+        <h3>Existing Assessments</h3>
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Quiz Title</th>
+                    <th>Job Role</th>
+                    <th>Questions</th>
+                    <th>Management</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in quizzes %}
+                <tr>
+                    <td><strong>{{ quiz.title }}</strong></td>
+                    <td>{{ quiz.job.title }}</td>
+                    <td><span style="background:#f1f5f9; padding: 2px 8px; border-radius: 4px;">{{ quiz.questions.count }} Items</span></td>
+                    <td>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="{% url 'edit_quiz' quiz.id %}" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </a>
+                            <a href="{% url 'delete_quiz' quiz.id %}" onclick="return confirm('Erase this quiz?')" style="color: #ef4444; text-decoration: none; font-weight: 600;">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="empty-state-container"><i class="fa-solid fa-clipboard-question"></i><p>No quizzes created yet.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    // Tab Switching Logic
+    function openTab(evt, tabName) {
+        var i, content, btns;
+        content = document.getElementsByClassName("tab-content");
+        for (i = 0; i < content.length; i++) { 
+            content[i].style.display = "none"; 
+            content[i].classList.remove("active"); 
+        }
+        btns = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < btns.length; i++) { 
+            btns[i].classList.remove("active"); 
+        }
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Display Current Date
+    document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+    // Existing tab logic... (keep your openTab function)
+
+    // New Toggle Logic for Google Meet Link
+    function toggleMeetLink(selectElement, divId) {
+        const meetArea = document.getElementById(divId);
+        if (selectElement.value === "Interview") {
+            meetArea.style.display = "block";
+            const input = meetArea.querySelector('input');
+            if (input) input.focus();
+        } else {
+            meetArea.style.display = "none";
+        }
+    }
+</script>
+
+{% endblock %}

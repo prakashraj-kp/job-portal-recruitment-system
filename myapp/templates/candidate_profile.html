@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .profile-card {
+        max-width: 1000px;
+        margin: 50px auto;
+        font-family: 'Poppins', sans-serif;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 20px;
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 12px;
+    }
+    .status-badge {
+        color: #0ea5e9;
+        font-weight: 700;
+        background: #e0f2fe;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+    }
+    .resume-viewer {
+        margin-top: 30px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f1f5f9;
+    }
+</style>
+
+<div class="profile-card">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px;">
+        <h2 style="color: #0f172a; margin: 0;">Candidate Profile</h2>
+        <a href="{% url 'hr_dashboard' %}" style="text-decoration: none; color: #64748b; font-size: 0.9rem;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="info-grid">
+        <div>
+            <p><strong>Username:</strong> {{ candidate.username }}</p>
+            <p><strong>Full Name:</strong> 
+                {% if candidate.get_full_name %}
+                    {{ candidate.get_full_name }}
+                {% else %}
+                    {{ candidate.username }} <small style="color:gray;">(Name not set)</small>
+                {% endif %}
+            </p>
+            <p><strong>Email:</strong> {{ candidate.email }}</p>
+        </div>
+        <div>
+            <p><strong>Phone:</strong> {{ profile_data.phone|default:"Not Provided" }}</p>
+            <p><strong>Member Since:</strong> {{ candidate.date_joined|date:"M d, Y" }}</p>
+            <p><strong>Resume Status:</strong> 
+                {% if resume_url %}
+                    <span style="color: #10b981; font-weight: bold;">✅ Available</span>
+                {% else %}
+                    <span style="color: #ef4444; font-weight: bold;">⚠ Missing</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="color: #0f172a; margin: 0;">Resume Preview</h3>
+    {% if resume_url %}
+        <div style="display: flex; gap: 10px;">
+            <a href="{{ resume_url }}" target="_blank" style="background: #f1f5f9; color: #0ea5e9; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid #e2e8f0;">
+                <i class="fa-solid fa-external-link"></i> Open in New Tab
+            </a>
+            <a href="{{ resume_url }}" download style="background: #0ea5e9; color: white; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+                <i class="fa-solid fa-download"></i> Download PDF
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+    <h3 style="margin-top: 40px; color: #0f172a;">Application History</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+        <thead>
+            <tr style="background: #f8fafc; text-align: left;">
+                <th style="padding: 12px; border-bottom: 2px solid #e2e8f0;">Job Title</th>
+                <th style="padding: 12px; border-bottom: 2px solid #e2e8f0;">Applied Date</th>
+                <th style="padding: 12px; border-bottom: 2px solid #e2e8f0;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applied_jobs %}
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+                <td style="padding: 12px; font-weight: 500;">{{ app.job.title }}</td>
+                <td style="padding: 12px; color: #64748b;">{{ app.applied_date|date:"M d, Y" }}</td>
+                <td style="padding: 12px;">
+                    <span class="status-badge">{{ app.status }}</span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" style="padding: 20px; text-align: center; color: #94a3b8;">No applications found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    
+
+
+</div>
+</div>
+</div>
+
+{% endblock %}
